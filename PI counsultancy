@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Power BI Consultancy Sydney | Dashboards, Models, Automation</title>
+  <meta name="description" content="Sydney-based Power BI consultancy helping teams build fast, reliable dashboards, semantic models, and automated reporting using DAX, Power Query, and Azure data platforms." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Power BI Consultancy Sydney" />
+  <meta property="og:description" content="Dashboards, semantic models, automation. Power BI + DAX + Power Query + Azure." />
+  <meta property="og:type" content="website" />
+
+  <!-- Simple schema.org for local service -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sydney Power BI Consultancy",
+    "areaServed": "Sydney, Australia",
+    "serviceType": ["Power BI Dashboards", "Semantic Models", "DAX", "Power Query", "Azure Data Platform"],
+    "url": "https://example.com",
+    "telephone": "+61-000-000-000"
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#111a2e;
+      --panel2:#0f172a;
+      --text:#e6e9f2;
+      --muted:#a7b0c4;
+      --line:rgba(255,255,255,.10);
+      --brand:#5eead4;
+      --brand2:#60a5fa;
+      --warning:#fbbf24;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+      --pad: 22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1000px 650px at 20% -10%, rgba(94,234,212,.25), transparent 60%),
+        radial-gradient(900px 550px at 90% 10%, rgba(96,165,250,.18), transparent 55%),
+        radial-gradient(800px 600px at 30% 110%, rgba(251,191,36,.10), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(94,234,212,.95), rgba(96,165,250,.95));
+      box-shadow: 0 12px 30px rgba(94,234,212,.18);
+    }
+    .nav-links{
+      display:flex; gap:14px; flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav-links a{padding:8px 10px; border-radius:12px}
+    .nav-links a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06)}
+    .btn-primary{
+      border-color: rgba(94,234,212,.35);
+      background: linear-gradient(135deg, rgba(94,234,212,.18), rgba(96,165,250,.14));
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+    }
+    .btn-primary:hover{border-color: rgba(94,234,212,.55)}
+    .hero{
+      padding:54px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      width:fit-content;
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background: var(--brand)}
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 3.6vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .lead{
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
+      margin:0 0 18px;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin: 18px 0 10px}
+    .trust{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 14px;
+      color:var(--muted);
+      font-size: 13px;
+    }
+    .pill{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .panel{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,26,46,.85), rgba(15,23,42,.85));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--pad);
+    }
+    .mini-title{
+      font-weight:900;
+      letter-spacing:.2px;
+      margin:0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .stat-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:14px;
+      background: rgba(255,255,255,.03);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:13px}
+    .divider{height:1px; background: var(--line); margin:16px 0}
+    .list{
+      display:grid; gap:10px; margin:0; padding:0; list-style:none;
+    }
+    .li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(94,234,212,.12);
+      border:1px solid rgba(94,234,212,.25);
+      display:inline-flex; align-items:center; justify-content:center;
+      color: var(--brand);
+      flex:0 0 auto;
+      margin-top:2px;
+      font-weight:900;
+      font-size:12px;
+    }
+    section{padding:26px 0}
+    .section-title{
+      font-size: 22px;
+      margin: 0 0 8px;
+      letter-spacing:-.2px;
+    }
+    .section-lead{
+      margin:0 0 16px;
+      color:var(--muted);
+      max-width: 80ch;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding:16px;
+      background: rgba(255,255,255,.03);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      min-height: 170px;
+    }
+    .card:hover{transform: translateY(-2px); background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16)}
+    .icon{
+      width:40px; height:40px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(94,234,212,.18), rgba(96,165,250,.14));
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      color: var(--text);
+    }
+    .card h3{margin:12px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .case{
+      display:grid;
+      gap:10px;
+    }
+    .case-item{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:14px;
+      background: rgba(255,255,255,.03);
+    }
+    .case-item .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size:12px;
+      font-weight:800;
+      color: rgba(230,233,242,.9);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:6px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+    }
+    .case-item h4{margin:0 0 6px; font-size:15px}
+    .case-item p{margin:0; color:var(--muted); font-size:14px}
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .price{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding:16px;
+      background: rgba(255,255,255,.03);
+      position:relative;
+    }
+    .badge{
+      position:absolute; top:14px; right:14px;
+      font-size:12px;
+      font-weight:900;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(94,234,212,.30);
+      background: rgba(94,234,212,.10);
+      color: var(--brand);
+    }
+    .price h3{margin:0 0 6px}
+    .money{
+      font-size:28px;
+      font-weight:900;
+      margin: 6px 0 4px;
+      letter-spacing:-.4px;
+    }
+    .money small{font-size:13px; color:var(--muted); font-weight:800}
+    .price ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .price li{display:flex; gap:10px; color:var(--muted); font-size:14px}
+    .testimonials{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    blockquote{
+      margin:0;
+      padding:16px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+    }
+    blockquote b{color:var(--text)}
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    form{
+      display:grid; gap:10px;
+    }
+    label{font-size:13px; font-weight:800; color: var(--muted)}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, textarea:focus, select:focus{border-color: rgba(94,234,212,.40)}
+    .fineprint{color:var(--muted); font-size:12px; margin:8px 0 0}
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .small-links{display:flex; gap:12px; flex-wrap:wrap}
+    .small-links a{color:var(--muted)}
+    .small-links a:hover{color:var(--text)}
+    .hide-desktop{display:none}
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr; }
+      .cards{grid-template-columns:1fr; }
+      .two-col{grid-template-columns:1fr;}
+      .pricing{grid-template-columns:1fr;}
+      .testimonials{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+      .nav-links{display:none;}
+      .hide-desktop{display:inline-flex;}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Home">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Sydney Power BI Consultancy</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#work">Work</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cta">
+          <a class="btn hide-desktop" href="#contact">Contact</a>
+          <a class="btn" href="#pricing">See pricing</a>
+          <a class="btn btn-primary" href="#contact">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="dot"></span> Power BI consulting for teams that need clean answers, not pretty lies.</div>
+            <h1>Build dashboards that executives trust — and analysts can actually maintain.</h1>
+            <p class="lead">
+              I design semantic models, write production-grade DAX, automate refresh pipelines, and ship Power BI reporting
+              that survives real-world chaos: messy data, late requirements, and “urgent” stakeholders.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Get a free 15-min assessment</a>
+              <a class="btn" href="#work">See example outcomes</a>
+              <a class="btn" href="#services">What I do</a>
+            </div>
+
+            <div class="trust" aria-label="Trust indicators">
+              <span class="pill">DAX + Power Query</span>
+              <span class="pill">Dimensional modelling</span>
+              <span class="pill">Performance tuning</span>
+              <span class="pill">Azure / Databricks-ready</span>
+              <span class="pill">Sydney + remote</span>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Quick snapshot panel">
+            <p class="mini-title">What you get</p>
+            <div class="stat-grid">
+              <div class="stat">
+                <b>Fast delivery</b>
+                <span>Working prototype in days, not months.</span>
+              </div>
+              <div class="stat">
+                <b>Governed models</b>
+                <span>Reusable measures, consistent logic, fewer “versions of truth”.</span>
+              </div>
+              <div class="stat">
+                <b>Lower refresh pain</b>
+                <span>Incremental refresh + query folding where it matters.</span>
+              </div>
+              <div class="stat">
+                <b>Adoption</b>
+                <span>Business-facing design so people actually use it.</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <ul class="list" aria-label="Highlights list">
+              <li class="li"><span class="check">✓</span><span>Dashboard design that prioritises decisions (not decoration).</span></li>
+              <li class="li"><span class="check">✓</span><span>Semantic models built to scale across domains and teams.</span></li>
+              <li class="li"><span class="check">✓</span><span>DAX measures that are auditable, fast, and consistent.</span></li>
+              <li class="li"><span class="check">✓</span><span>Power Query cleanup that reduces manual work and refresh failures.</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-lead">
+          Pick one outcome. I’ll build the system behind it. If you want “a dashboard”, you’ll get a dashboard.
+          If you want a reporting capability, you’ll get a model, governance, and repeatable delivery.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">BI</div>
+            <h3>Executive dashboards</h3>
+            <p>Scorecards, KPI trees, cohort views, drill paths. Built around decisions, not vanity charts.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">Σ</div>
+            <h3>Semantic models + DAX</h3>
+            <p>Star schema, measure layers, naming standards, and DAX patterns that don’t collapse under scale.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>Automation & refresh reliability</h3>
+            <p>Power Query optimisation, incremental refresh, gateway setup guidance, failure-proofing refresh cycles.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧪</div>
+            <h3>Audit & performance tuning</h3>
+            <p>Slow reports, broken measures, duplicated logic — fixed. Includes a clear remediation plan.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🔒</div>
+            <h3>Governance & security</h3>
+            <p>RLS design, workspace structure, dataset ownership, documentation, and change control basics.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🎓</div>
+            <h3>Enablement</h3>
+            <p>Workshops for analysts and stakeholders: model thinking, DAX fundamentals, and best practices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="two-col">
+          <div class="panel">
+            <h2 class="section-title">How the work runs</h2>
+            <p class="section-lead">Simple, brutal clarity. No endless “discovery” theatre.</p>
+
+            <ul class="list">
+              <li class="li"><span class="check">1</span><span><b>Decision mapping:</b> what decisions will this report change, and who owns them?</span></li>
+              <li class="li"><span class="check">2</span><span><b>Data reality check:</b> sources, grain, data quality, refresh constraints.</span></li>
+              <li class="li"><span class="check">3</span><span><b>Model first:</b> star schema + measure layer before building visuals.</span></li>
+              <li class="li"><span class="check">4</span><span><b>Prototype fast:</b> first usable version early; iterate with real users.</span></li>
+              <li class="li"><span class="check">5</span><span><b>Handover:</b> documentation, naming standards, and a support runway.</span></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <p class="mini-title">Common problems I fix</p>
+            <ul class="list">
+              <li class="li"><span class="check">✓</span><span>“We have 6 dashboards and none match.”</span></li>
+              <li class="li"><span class="check">✓</span><span>“Refresh fails randomly and no one knows why.”</span></li>
+              <li class="li"><span class="check">✓</span><span>“Measures are copied everywhere and results differ.”</span></li>
+              <li class="li"><span class="check">✓</span><span>“Report takes 40 seconds to load.”</span></li>
+              <li class="li"><span class="check">✓</span><span>“IT owns the dataset but the business owns the blame.”</span></li>
+            </ul>
+
+            <div class="divider"></div>
+            <p class="fineprint">
+              You can start with a quick audit if you’re not sure what’s broken. I’ll tell you what to fix first.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Request an audit</a>
+              <a class="btn" href="#pricing">Compare packages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / CASE STUDIES -->
+    <section id="work">
+      <div class="container">
+        <h2 class="section-title">Example outcomes</h2>
+        <p class="section-lead">Replace these with your real metrics later. The structure is what matters.</p>
+
+        <div class="two-col">
+          <div class="case">
+            <div class="case-item">
+              <div class="tag">Operations • Reporting automation</div>
+              <h4>Cut reporting effort by 30–40%</h4>
+              <p>Standardised measures + automated refresh + fewer manual Excel exports. One dataset became the source of truth.</p>
+            </div>
+            <div class="case-item">
+              <div class="tag">Finance • KPI governance</div>
+              <h4>Stopped KPI drift</h4>
+              <p>Centralised measure layer (DAX) so teams stopped redefining “revenue”, “margin”, and “active customer”.</p>
+            </div>
+            <div class="case-item">
+              <div class="tag">Customer • Billing analytics</div>
+              <h4>Self-serve dashboards for frontline teams</h4>
+              <p>Built a model that supports drill-down by segment, product, channel, and time — without duplicating logic.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="mini-title">Typical deliverables</p>
+            <ul class="list">
+              <li class="li"><span class="check">✓</span><span>Power BI dataset + semantic model (star schema)</span></li>
+              <li class="li"><span class="check">✓</span><span>Measure library + naming standards</span></li>
+              <li class="li"><span class="check">✓</span><span>Dashboard suite (exec + analyst views)</span></li>
+              <li class="li"><span class="check">✓</span><span>RLS design (if needed) + workspace guidance</span></li>
+              <li class="li"><span class="check">✓</span><span>Documentation: data dictionary + refresh runbook</span></li>
+            </ul>
+
+            <div class="divider"></div>
+            <p class="fineprint">
+              Want this to look “premium”? Fine. But first we make it correct, fast, and governable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-lead">
+          Transparent packages. If your scope is vague, start with the Audit. If you already know what you need, pick Build.
+        </p>
+
+        <div class="pricing">
+          <div class="price">
+            <h3>Audit</h3>
+            <div class="money">$990 <small>AUD</small></div>
+            <p class="section-lead" style="margin:0 0 8px">Best for fixing an existing report/model.</p>
+            <ul>
+              <li><span class="check">✓</span><span>Review dataset + model + key measures</span></li>
+              <li><span class="check">✓</span><span>Performance quick wins</span></li>
+              <li><span class="check">✓</span><span>Remediation plan (prioritised)</span></li>
+              <li><span class="check">✓</span><span>60-min walkthrough</span></li>
+            </ul>
+            <div class="divider"></div>
+            <a class="btn btn-primary" href="#contact">Book Audit</a>
+          </div>
+
+          <div class="price" style="border-color: rgba(94,234,212,.22);">
+            <div class="badge">Most chosen</div>
+            <h3>Build</h3>
+            <div class="money">$3,900 <small>AUD</small></div>
+            <p class="section-lead" style="margin:0 0 8px">A complete dashboard + model for one domain.</p>
+            <ul>
+              <li><span class="check">✓</span><span>Model (star schema) + measure layer</span></li>
+              <li><span class="check">✓</span><span>1–2 dashboards (exec + ops)</span></li>
+              <li><span class="check">✓</span><span>Refresh + reliability hardening</span></li>
+              <li><span class="check">✓</span><span>Documentation + handover</span></li>
+            </ul>
+            <div class="divider"></div>
+            <a class="btn btn-primary" href="#contact">Start Build</a>
+          </div>
+
+          <div class="price">
+            <h3>Retainer</h3>
+            <div class="money">$2,500 <small>/ month</small></div>
+            <p class="section-lead" style="margin:0 0 8px">Ongoing improvements and delivery capacity.</p>
+            <ul>
+              <li><span class="check">✓</span><span>Priority support + enhancements</span></li>
+              <li><span class="check">✓</span><span>New measures, pages, and datasets</span></li>
+              <li><span class="check">✓</span><span>Monthly roadmap + backlog</span></li>
+              <li><span class="check">✓</span><span>Enablement for your team</span></li>
+            </ul>
+            <div class="divider"></div>
+            <a class="btn btn-primary" href="#contact">Discuss Retainer</a>
+          </div>
+        </div>
+
+        <p class="fineprint" style="margin-top:12px">
+          Prices are placeholders. Replace them with your real rates. Don’t undercharge — it attracts the worst clients.
+        </p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="Testimonials">
+      <div class="container">
+        <h2 class="section-title">What clients say</h2>
+        <p class="section-lead">Replace names and quotes with real ones when you have them.</p>
+
+        <div class="testimonials">
+          <blockquote>
+            <p>“We finally stopped arguing about numbers. One dataset. One definition. The business actually adopted it.”</p>
+            <p><b>Head of Ops</b> • Utilities</p>
+          </blockquote>
+          <blockquote>
+            <p>“The model was clean, the measures were consistent, and refresh stopped breaking every week.”</p>
+            <p><b>Analytics Lead</b> • SaaS</p>
+          </blockquote>
+          <blockquote>
+            <p>“Clear communication, fast delivery, and zero fluff. We shipped in weeks, not quarters.”</p>
+            <p><b>Finance Manager</b> • Retail</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="panel">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-lead">
+              Tell me what you’re trying to decide. If it’s just “need a dashboard”, you’re not ready yet.
+              I’ll help you define the outcome.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="mini-title">Fast options</p>
+            <ul class="list">
+              <li class="li"><span class="check">✓</span><span><b>Free 15-min call:</b> sanity-check your approach.</span></li>
+              <li class="li"><span class="check">✓</span><span><b>Audit:</b> if something’s already broken.</span></li>
+              <li class="li"><span class="check">✓</span><span><b>Build:</b> if you want a proper reporting capability.</span></li>
+            </ul>
+
+            <div class="divider"></div>
+            <p class="fineprint">
+              Sydney based. Remote work across Australia. If your data is a mess, that’s normal — we just price accordingly.
+            </p>
+          </div>
+
+          <div class="panel">
+            <form onsubmit="event.preventDefault(); alert('Form demo only. Replace with your backend or Formspree.');">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="Your name" autocomplete="name" required />
+              </div>
+
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+
+              <div>
+                <label for="company">Company (optional)</label>
+                <input id="company" name="company" placeholder="Company name" autocomplete="organization" />
+              </div>
+
+              <div>
+                <label for="need">What do you need?</label>
+                <select id="need" name="need" required>
+                  <option value="" disabled selected>Select one</option>
+                  <option>Audit / Fix existing report</option>
+                  <option>Build new model + dashboards</option>
+                  <option>Refresh reliability / automation</option>
+                  <option>Enablement / training</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message">Brief context</label>
+                <textarea id="message" name="message" placeholder="What decisions should the dashboard change? What data sources? Any deadlines?"></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <p class="fineprint">
+                Demo form only. To make it real, connect a service (Formspree, Netlify Forms, or your own backend).
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="gap:10px">
+            <span class="logo" aria-hidden="true"></span>
+            <span>Sydney Power BI Consultancy</span>
+          </div>
+          <p style="margin:10px 0 0; max-width:70ch">
+            Power BI consulting focused on semantic models, DAX quality, refresh reliability, and dashboards people trust.
+          </p>
+        </div>
+
+        <div class="small-links" aria-label="Footer links">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-grid">
+        <span>© <span id="year"></span> Sydney Power BI Consultancy. All rights reserved.</span>
+        <span>ABN: <em>add your ABN</em> • Email: <em>you@domain.com</em> • Phone: <em>+61 ...</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
